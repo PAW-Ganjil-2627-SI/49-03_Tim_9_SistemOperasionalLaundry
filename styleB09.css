@@ -1,0 +1,36 @@
+table {
+  background-color: rgb(235, 205, 205);
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+}
+
+th {
+  text-align: center;
+  border: 1px solid black;
+}
+form {
+  background-color: rgb(235, 205, 205);
+  border: 1px solid #ccc;
+  padding: 20px;
+  width: 300px;
+}
+
+form label {
+  display: block;
+  margin-top: 10px;
+}
+
+form input, form select {
+  width: 100%;
+  padding: 5px;
+  margin-top: 3px;
+}
+
+form button {
+  margin-top: 15px;
+  padding: 8px 16px;
+}

@@ -8,13 +8,12 @@ class MesinCuci extends Model
 {
     protected $table = 'mesincuci';
 
-    protected $fillable = [
-        'nama_mc001',
-        'jenis',
-        'merek',
-        'kapasitas_kg',
-        'status_operasional',
-    ];
+    protected $primaryKey = 'id';
 
     public $timestamps = false;
+
+    protected $fillable = [
+        'nama_mc001',
+        'kapasitas_kg',
+    ];
 }

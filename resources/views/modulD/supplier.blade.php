@@ -1,4 +1,4 @@
-
+```php
 @extends('layouts.app')
 
 @section('title', 'Data Supplier')
@@ -18,7 +18,6 @@
 
 @if($errors->any())
     <div class="card">
-        <p>Data gagal diproses:</p>
         <ul>
             @foreach($errors->all() as $error)
                 <li>{{ $error }}</li>
@@ -29,7 +28,7 @@
 
 @if(auth()->user()->role === 'admin')
 <div class="card">
-    <h2>{{ isset($editData) ? 'Edit Data Supplier' : 'Tambah Data Supplier' }}</h2>
+    <h3>{{ isset($editData) ? 'Edit Data Supplier' : 'Tambah Data Supplier Baru' }}</h3>
 
     <form action="{{ isset($editData) ? route('supplier.update', $editData->id) : route('supplier.store') }}" method="POST">
         @csrf
@@ -38,28 +37,28 @@
             @method('PUT')
         @endif
 
-        <p>
-            <label for="nama_supplier">Nama Supplier:</label><br>
-            <input type="text" id="nama_supplier" name="nama_supplier" value="{{ old('nama_supplier', $editData->nama_supplier ?? '') }}" required>
-        </p>
+        <div class="form-group">
+            <label>Nama Supplier:</label>
+            <input type="text" name="nama_supplier" value="{{ old('nama_supplier', $editData->nama_supplier ?? '') }}" required>
+        </div>
 
-        <p>
-            <label for="alamat">Alamat:</label><br>
-            <input type="text" id="alamat" name="alamat" value="{{ old('alamat', $editData->alamat ?? '') }}" required>
-        </p>
+        <div class="form-group">
+            <label>Alamat:</label>
+            <input type="text" name="alamat" value="{{ old('alamat', $editData->alamat ?? '') }}" required>
+        </div>
 
-        <p>
-            <label for="no_telp">No. Telp:</label><br>
-            <input type="text" id="no_telp" name="no_telp" value="{{ old('no_telp', $editData->no_telp ?? '') }}" required>
-        </p>
+        <div class="form-group">
+            <label>No. Telp:</label>
+            <input type="text" name="no_telp" value="{{ old('no_telp', $editData->no_telp ?? '') }}" required>
+        </div>
 
-        <p>
-            <label for="nama_produk">Nama Produk:</label><br>
-            <input type="text" id="nama_produk" name="nama_produk" value="{{ old('nama_produk', $editData->nama_produk ?? '') }}" required>
-        </p>
+        <div class="form-group">
+            <label>Nama Produk:</label>
+            <input type="text" name="nama_produk" value="{{ old('nama_produk', $editData->nama_produk ?? '') }}" required>
+        </div>
 
-        <button type="submit">
-            {{ isset($editData) ? 'Simpan Perubahan' : 'Tambah Supplier' }}
+        <button type="submit" class="btn-primary">
+            {{ isset($editData) ? 'Simpan Perubahan' : 'Simpan Supplier' }}
         </button>
 
         @if(isset($editData))
@@ -70,7 +69,7 @@
 @endif
 
 <div class="card" style="margin-top:20px;">
-    <h2>Data Supplier Deterjen</h2>
+    <h3>Tabel Data Supplier</h3>
 
     <table>
         <thead>
@@ -87,19 +86,19 @@
         </thead>
 
         <tbody>
-            @forelse($supplier as $index => $data)
+            @forelse($supplier as $row)
             <tr>
-                <td>{{ $index + 1 }}</td>
-                <td>{{ $data->nama_supplier }}</td>
-                <td>{{ $data->alamat }}</td>
-                <td>{{ $data->no_telp }}</td>
-                <td>{{ $data->nama_produk }}</td>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $row->nama_supplier }}</td>
+                <td>{{ $row->alamat }}</td>
+                <td>{{ $row->no_telp }}</td>
+                <td>{{ $row->nama_produk }}</td>
 
                 @if(auth()->user()->role === 'admin')
                 <td>
-                    <a href="{{ route('supplier.edit', $data->id) }}" class="btn-warning">Edit</a>
+                    <a href="{{ route('supplier.edit', $row->id) }}" class="btn-warning">Edit</a>
 
-                    <form action="{{ route('supplier.destroy', $data->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data supplier ini?')">
+                    <form action="{{ route('supplier.destroy', $row->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data supplier ini?')">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn-danger">Hapus</button>
@@ -110,7 +109,7 @@
 
             @empty
             <tr>
-                <td colspan="{{ auth()->user()->role === 'admin' ? 6 : 5 }}">
+                <td colspan="{{ auth()->user()->role === 'admin' ? 6 : 5 }}" style="text-align:center;">
                     Belum ada data supplier.
                 </td>
             </tr>

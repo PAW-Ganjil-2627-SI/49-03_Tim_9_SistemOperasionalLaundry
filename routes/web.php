@@ -51,13 +51,9 @@ Route::middleware('auth')->group(function () {
         Route::delete('/mesincuci/{id}', [MesinCuciController::class, 'destroy'])->name('mesincuci.destroy');
 
         Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
-        Route::get('/pesanan/{id}/edit', [PesananController::class, 'edit'])->name('pesanan.edit');
-        Route::put('/pesanan/{id}', [PesananController::class, 'update'])->name('pesanan.update');
-        Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
+        Route::get('/pesanan/{pesanan}/edit', [PesananController::class, 'edit'])->name('pesanan.edit');
+        Route::put('/pesanan/{pesanan}', [PesananController::class, 'update'])->name('pesanan.update');
+        Route::delete('/pesanan/{pesanan}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
     });
 
-});
-
-Route::get('/api/bahan-pembersih', function () {
-    return \App\Models\BahanPembersih::all();
 });
